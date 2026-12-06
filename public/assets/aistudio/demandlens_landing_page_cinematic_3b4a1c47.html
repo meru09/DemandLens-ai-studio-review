@@ -1,0 +1,717 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DemandLens — Clarity in every signal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#212A31',
+        'on-canvas': '#D3D9D4',
+        'surface': '#212A31',
+        'on-surface': '#D3D9D4',
+        'surface-elevated': '#2E3944',
+        'on-surface-elevated': '#D3D9D4',
+        'surface-deep': '#141D23',
+        'on-surface-deep': '#D3D9D4',
+        'primary': '#124E66',
+        'on-primary': '#F6FDFF',
+        'primary-hover': '#0F4C64',
+        'primary-tint': '#2F647D',
+        'on-primary-tint': '#F6FDFF',
+        'secondary': '#748D92',
+        'on-secondary': '#051F23',
+        'secondary-muted': '#96B0B5',
+        'outline': '#748D92',
+        'outline-subtle': '#334B4F',
+        'chart-historical': '#4A7D97',
+        'chart-forecast': '#8FC0DA',
+        'chart-baseline': '#748D92',
+        'warning': '#E0B484',
+        'on-warning': '#2B1700',
+        'error': '#FFA399',
+        'on-error': '#410002',
+        'success': '#8FC0DA',
+        'on-success': '#001E2B',
+      },
+      borderRadius: {
+        'DEFAULT': '6px',
+        'sm': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '80px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'eyebrow': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'metric': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'eyebrow': ['11px', { lineHeight: '16px', letterSpacing: '1.5px', fontWeight: '600' }],
+        'metric-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'metric-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'metric-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Playfair+Display:wght@700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-canvas font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Architectural Navigation -->
+  <header class="sticky top-0 z-40 bg-surface-deep border-b border-outline/20">
+    <div class="max-w-[1200px] mx-auto px-lg lg:px-2xl h-16 flex items-center justify-between gap-lg">
+      <a href="#top" class="flex items-center gap-sm text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-chart-forecast rounded-sm shrink-0">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="4" stroke="#748D92" stroke-width="1.5"></rect>
+          <path d="M5 15.5L9.5 11.5L13.5 13.5L19 7.5" stroke="#8FC0DA" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="19" cy="7.5" r="2" fill="#8FC0DA"></circle>
+        </svg>
+        <span data-design-text-token="title-lg" class="font-title text-title-lg tracking-tight text-on-surface">DemandLens</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-xl">
+        <a href="#signal-stage" class="font-label text-label-md text-secondary-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">Signal Studio</a>
+        <a href="#workflow" class="font-label text-label-md text-secondary-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">Workflow</a>
+        <a href="#capabilities" class="font-label text-label-md text-secondary-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">Capabilities</a>
+        <a href="#audience" class="font-label text-label-md text-secondary-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">Who it&#39;s for</a>
+      </nav>
+
+      <div class="flex items-center gap-sm shrink-0">
+        <a href="../auth/Auth.html" class="hidden sm:inline-flex items-center justify-center px-md py-sm rounded text-secondary-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-state-change ease-state-change whitespace-nowrap">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign in</span>
+        </a>
+        <!-- COMPONENT: button-primary -->
+        <a href="../auth/Auth.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chart-forecast transition-colors duration-state-change ease-state-change whitespace-nowrap">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Create workspace</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+
+    <!-- Cinematic Hero Stage -->
+    <section class="relative overflow-hidden border-b border-outline/20 bg-surface-deep">
+      <!-- Subtle Architectural Horizon Grid Backdrop -->
+      <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-25" preserveAspectRatio="none" viewBox="0 0 1200 640" fill="none" aria-hidden="true">
+        <line x1="0" y1="160" x2="1200" y2="160" stroke="#334B4F" stroke-width="1"></line>
+        <line x1="0" y1="320" x2="1200" y2="320" stroke="#334B4F" stroke-width="1"></line>
+        <line x1="0" y1="480" x2="1200" y2="480" stroke="#334B4F" stroke-width="1"></line>
+        <line x1="300" y1="0" x2="300" y2="640" stroke="#334B4F" stroke-width="1"></line>
+        <line x1="600" y1="0" x2="600" y2="640" stroke="#334B4F" stroke-width="1"></line>
+        <line x1="900" y1="0" x2="900" y2="640" stroke="#334B4F" stroke-width="1"></line>
+      </svg>
+
+      <div class="relative max-w-[1200px] mx-auto px-lg lg:px-2xl py-2xl lg:py-3xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-center">
+
+          <!-- Left Editorial Thesis -->
+          <div class="lg:col-span-5 flex flex-col gap-lg">
+            <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-chart-forecast">Multi-Business Demand Intelligence</span>
+            <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+              Clarity in every signal.
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-secondary-muted text-pretty max-w-prose">
+              Transform historical sales exports into holdout-validated 3-week demand forecasts and calm, executive-ready briefs.
+            </p>
+            <div class="flex flex-wrap items-center gap-md pt-sm">
+              <!-- COMPONENT: button-primary -->
+              <a href="../auth/Auth.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chart-forecast transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Create workspace</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+              <!-- COMPONENT: button-secondary -->
+              <a href="#signal-stage" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-surface-deep text-on-surface border border-outline/20 hover:bg-primary-tint hover:text-on-primary-tint focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chart-forecast transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">query_stats</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore live signal</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Interactive Multi-Business Signal Stage -->
+          <div id="signal-stage" class="lg:col-span-7">
+            <div class="bg-surface-elevated border border-outline/25 rounded-lg overflow-hidden">
+              <!-- Interactive Business Switcher Bar -->
+              <div class="bg-canvas px-lg py-sm border-b border-outline/20 flex flex-wrap items-center justify-between gap-sm">
+                <div role="tablist" aria-label="Sample business workspace" class="flex flex-wrap items-center gap-xs">
+                  <button id="biz-btn-0" type="button" role="tab" aria-selected="true" onclick="selectBusiness(0)" class="px-sm py-xs rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">
+                    North Coast Supply
+                  </button>
+                  <button id="biz-btn-1" type="button" role="tab" aria-selected="false" onclick="selectBusiness(1)" class="px-sm py-xs rounded text-secondary-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">
+                    Harborline Home
+                  </button>
+                  <button id="biz-btn-2" type="button" role="tab" aria-selected="false" onclick="selectBusiness(2)" class="px-sm py-xs rounded text-secondary-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">
+                    Pacific Pantry
+                  </button>
+                </div>
+                <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-chart-forecast">Live Preview</span>
+              </div>
+
+              <!-- Signal Metrics Row -->
+              <div class="p-lg flex flex-col gap-lg">
+                <div class="flex flex-wrap items-start justify-between gap-md">
+                  <div class="flex flex-col gap-xs">
+                    <span id="biz-dataset" class="font-metric text-metric-sm text-secondary-muted">north_coast_q3_sales.csv · 18,420 rows</span>
+                    <h2 id="biz-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-elevated">Weekly Demand Outlook</h2>
+                  </div>
+                  <div class="flex items-center gap-md">
+                    <div class="flex items-center gap-xs">
+                      <span class="w-3 h-0.5 bg-chart-historical inline-block"></span>
+                      <span class="font-body text-body-sm text-secondary-muted">History</span>
+                    </div>
+                    <div class="flex items-center gap-xs">
+                      <span class="w-3 h-0.5 bg-chart-forecast inline-block"></span>
+                      <span class="font-body text-body-sm text-chart-forecast">Forecast</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3 Key Metrics -->
+                <div class="grid grid-cols-3 gap-md">
+                  <div class="bg-surface-deep/70 border border-outline/20 rounded p-md flex flex-col gap-xs">
+                    <span class="font-eyebrow text-eyebrow uppercase text-secondary-muted">Weekly avg</span>
+                    <span id="biz-avg" class="font-metric text-metric-lg text-on-surface tabular-nums">14,820</span>
+                  </div>
+                  <div class="bg-surface-deep/70 border border-outline/20 rounded p-md flex flex-col gap-xs">
+                    <span class="font-eyebrow text-eyebrow uppercase text-secondary-muted">Next-wk forecast</span>
+                    <span id="biz-next" class="font-metric text-metric-lg text-chart-forecast tabular-nums">15,490</span>
+                  </div>
+                  <div class="bg-surface-deep/70 border border-outline/20 rounded p-md flex flex-col gap-xs">
+                    <span class="font-eyebrow text-eyebrow uppercase text-secondary-muted">Model MAE</span>
+                    <span id="biz-mae" class="font-metric text-metric-lg text-on-surface tabular-nums">42.8</span>
+                  </div>
+                </div>
+
+                <!-- Interactive SVG Demand Curve -->
+                <div class="bg-surface-deep border border-outline/20 rounded-md p-md">
+                  <svg id="hero-chart" viewBox="0 0 640 190" class="w-full h-auto" role="img" aria-label="Interactive historical and forecasted demand chart">
+                    <!-- Grid lines -->
+                    <line x1="40" y1="30" x2="620" y2="30" stroke="#334B4F" stroke-width="1" stroke-dasharray="3 4"></line>
+                    <line x1="40" y1="80" x2="620" y2="80" stroke="#334B4F" stroke-width="1" stroke-dasharray="3 4"></line>
+                    <line x1="40" y1="130" x2="620" y2="130" stroke="#334B4F" stroke-width="1" stroke-dasharray="3 4"></line>
+                    <!-- Forecast boundary -->
+                    <line x1="460" y1="16" x2="460" y2="155" stroke="#748D92" stroke-width="1" stroke-dasharray="4 4"></line>
+                    <rect x="460" y="16" width="160" height="139" fill="#2F647D" fill-opacity="0.12"></rect>
+                    <text x="468" y="28" fill="#8FC0DA" font-family="Plus Jakarta Sans" font-size="9" font-weight="600">FORECAST HORIZON</text>
+
+                    <!-- Y Axis -->
+                    <text x="8" y="34" fill="#96B0B5" font-family="IBM Plex Mono" font-size="10">18k</text>
+                    <text x="8" y="84" fill="#96B0B5" font-family="IBM Plex Mono" font-size="10">15k</text>
+                    <text x="8" y="134" fill="#96B0B5" font-family="IBM Plex Mono" font-size="10">12k</text>
+
+                    <!-- Naive Baseline -->
+                    <path id="hero-naive-path" d="M 40 112 L 460 92 L 620 92" fill="none" stroke="#748D92" stroke-width="1.25" stroke-dasharray="3 4"></path>
+
+                    <!-- Historical Line -->
+                    <path id="hero-hist-path" d="M 40 124 L 110 116 L 180 120 L 250 102 L 320 108 L 390 92 L 460 80" fill="none" stroke="#4A7D97" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+
+                    <!-- Forecast Line -->
+                    <path id="hero-fcst-path" d="M 460 80 L 515 70 L 568 60 L 620 50" fill="none" stroke="#8FC0DA" stroke-width="2.5" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round"></path>
+
+                    <!-- Key Nodes -->
+                    <circle id="hero-split-dot" cx="460" cy="80" r="4" fill="#4A7D97" stroke="#141D23" stroke-width="1.5"></circle>
+                    <circle id="hero-end-dot" cx="620" cy="50" r="4.5" fill="#8FC0DA" stroke="#141D23" stroke-width="1.5"></circle>
+
+                    <!-- X Axis -->
+                    <text x="36" y="176" fill="#96B0B5" font-family="IBM Plex Mono" font-size="10">W01</text>
+                    <text x="242" y="176" fill="#96B0B5" font-family="IBM Plex Mono" font-size="10">W07</text>
+                    <text x="450" y="176" fill="#96B0B5" font-family="IBM Plex Mono" font-size="10">W13</text>
+                    <text x="506" y="176" fill="#8FC0DA" font-family="IBM Plex Mono" font-size="10">W+1</text>
+                    <text x="558" y="176" fill="#8FC0DA" font-family="IBM Plex Mono" font-size="10">W+2</text>
+                    <text x="604" y="176" fill="#8FC0DA" font-family="IBM Plex Mono" font-size="10">W+3</text>
+                  </svg>
+                </div>
+
+                <!-- Live Signal Executive Note -->
+                <div class="bg-canvas/70 border border-outline/20 rounded px-md py-sm flex items-start gap-sm">
+                  <span class="material-symbols-outlined text-[18px] text-chart-forecast shrink-0 mt-0.5" aria-hidden="true">auto_awesome</span>
+                  <p id="biz-brief" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">
+                    Merino knitwear and waxed carry goods lead a +4.5% projected lift; model outperforms naive baseline by 30.3% on MAE.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 6-Stage Workflow Explorer -->
+    <section id="workflow" class="max-w-[1200px] mx-auto px-lg lg:px-2xl py-3xl border-b border-outline/20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-lg mb-2xl">
+        <div class="max-w-xl">
+          <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-secondary-muted">Interactive Pipeline</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface mt-sm text-balance">
+            From raw export to clear action.
+          </h2>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-muted max-w-md">
+          Select any stage below to inspect how DemandLens transforms unformatted sales exports into verified operational decisions.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-stretch">
+        <!-- Left: Interactive Stage Selector -->
+        <div class="lg:col-span-5 flex flex-col gap-sm">
+          <button type="button" onclick="selectStage(0)" id="stage-btn-0" class="text-left p-md rounded-md bg-surface-elevated border border-chart-forecast/60 flex items-center justify-between gap-md transition-colors duration-state-change ease-state-change cursor-pointer">
+            <div class="flex items-center gap-md">
+              <span class="font-metric text-metric-sm text-chart-forecast">01</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Upload &amp; Schema Map</span>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-chart-forecast" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <button type="button" onclick="selectStage(1)" id="stage-btn-1" class="text-left p-md rounded-md bg-surface-deep border border-outline/20 hover:bg-surface-elevated flex items-center justify-between gap-md transition-colors duration-state-change ease-state-change cursor-pointer">
+            <div class="flex items-center gap-md">
+              <span class="font-metric text-metric-sm text-secondary-muted">02</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Prepare &amp; Clean</span>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-secondary-muted" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <button type="button" onclick="selectStage(2)" id="stage-btn-2" class="text-left p-md rounded-md bg-surface-deep border border-outline/20 hover:bg-surface-elevated flex items-center justify-between gap-md transition-colors duration-state-change ease-state-change cursor-pointer">
+            <div class="flex items-center gap-md">
+              <span class="font-metric text-metric-sm text-secondary-muted">03</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">SKU Trajectory Analysis</span>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-secondary-muted" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <button type="button" onclick="selectStage(3)" id="stage-btn-3" class="text-left p-md rounded-md bg-surface-deep border border-outline/20 hover:bg-surface-elevated flex items-center justify-between gap-md transition-colors duration-state-change ease-state-change cursor-pointer">
+            <div class="flex items-center gap-md">
+              <span class="font-metric text-metric-sm text-secondary-muted">04</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">1–3 Week Forecasting</span>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-secondary-muted" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <button type="button" onclick="selectStage(4)" id="stage-btn-4" class="text-left p-md rounded-md bg-surface-deep border border-outline/20 hover:bg-surface-elevated flex items-center justify-between gap-md transition-colors duration-state-change ease-state-change cursor-pointer">
+            <div class="flex items-center gap-md">
+              <span class="font-metric text-metric-sm text-secondary-muted">05</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Holdout Evaluation</span>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-secondary-muted" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <button type="button" onclick="selectStage(5)" id="stage-btn-5" class="text-left p-md rounded-md bg-surface-deep border border-outline/20 hover:bg-surface-elevated flex items-center justify-between gap-md transition-colors duration-state-change ease-state-change cursor-pointer">
+            <div class="flex items-center gap-md">
+              <span class="font-metric text-metric-sm text-secondary-muted">06</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Executive Briefs</span>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-secondary-muted" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+
+        <!-- Right: Dynamic Stage Inspector -->
+        <div class="lg:col-span-7 bg-surface-elevated border border-outline/20 rounded-lg p-xl flex flex-col justify-between gap-xl">
+          <div class="flex flex-col gap-sm">
+            <span id="stage-eyebrow" data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-chart-forecast">Stage 01 · Data Ingestion</span>
+            <h3 id="stage-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-elevated">Import CSV or XLSX sales ledgers</h3>
+            <p id="stage-desc" data-design-text-token="body-md" class="font-body text-body-md text-secondary-muted max-w-prose">
+              Drop in POS, ERP, or e-commerce exports. DemandLens automatically detects date, SKU, and quantity columns while preserving multi-business separation.
+            </p>
+          </div>
+
+          <div class="bg-surface-deep border border-outline/20 rounded-md p-lg grid grid-cols-1 sm:grid-cols-3 gap-md">
+            <div class="flex flex-col gap-xs">
+              <span id="stage-m1-label" class="font-eyebrow text-eyebrow uppercase text-secondary-muted">Detected format</span>
+              <span id="stage-m1-val" class="font-metric text-metric-md text-on-surface tabular-nums">CSV / XLSX</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span id="stage-m2-label" class="font-eyebrow text-eyebrow uppercase text-secondary-muted">Required fields</span>
+              <span id="stage-m2-val" class="font-metric text-metric-md text-chart-forecast tabular-nums">Date · SKU · Qty</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span id="stage-m3-label" class="font-eyebrow text-eyebrow uppercase text-secondary-muted">Validation</span>
+              <span id="stage-m3-val" class="font-metric text-metric-md text-on-surface tabular-nums">100% typed</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-md border-t border-outline/20">
+            <span id="stage-foot" data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-muted">Supports weekly or daily transactional exports up to 500k rows.</span>
+            <a href="../auth/Auth.html" class="font-label text-label-md text-chart-forecast hover:underline shrink-0">Try with your data</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Horizon & Baseline Simulator -->
+    <section id="capabilities" class="max-w-[1200px] mx-auto px-lg lg:px-2xl py-3xl border-b border-outline/20">
+      <div class="mb-2xl flex flex-col md:flex-row md:items-end justify-between gap-lg">
+        <div class="max-w-2xl">
+          <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-secondary-muted">Forecast Evaluation</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface mt-sm text-balance">
+            Every projection benchmarked against reality.
+          </h2>
+        </div>
+
+        <!-- Interactive Horizon Toggle -->
+        <div class="flex items-center gap-xs bg-surface-deep border border-outline/20 rounded-md p-xs self-start">
+          <button type="button" onclick="setHorizon(1)" id="hor-1" class="px-md py-xs rounded text-secondary-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">1-Week</button>
+          <button type="button" onclick="setHorizon(2)" id="hor-2" class="px-md py-xs rounded text-secondary-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">2-Week</button>
+          <button type="button" onclick="setHorizon(3)" id="hor-3" class="px-md py-xs rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">3-Week</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-lg items-stretch">
+        <!-- Interactive Horizon Summary Card -->
+        <article class="md:col-span-7 bg-surface-elevated border border-outline/20 rounded-lg p-xl flex flex-col justify-between gap-lg">
+          <div class="flex items-start justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-chart-forecast">Active Horizon</span>
+              <h3 id="hor-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-elevated">3-Week Aggregate Demand Outlook</h3>
+            </div>
+            <span id="hor-badge" class="px-sm py-xs rounded bg-primary-tint/30 border border-chart-forecast/30 font-metric text-metric-sm text-chart-forecast tabular-nums">+5.4% lift</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+            <div class="bg-surface-deep/70 border border-outline/20 rounded p-md flex flex-col gap-xs">
+              <span class="font-eyebrow text-eyebrow uppercase text-secondary-muted">Projected volume</span>
+              <span id="hor-vol" class="font-metric text-metric-lg text-chart-forecast tabular-nums">47,450</span>
+              <span class="font-body text-body-sm text-secondary-muted">total units</span>
+            </div>
+            <div class="bg-surface-deep/70 border border-outline/20 rounded p-md flex flex-col gap-xs">
+              <span class="font-eyebrow text-eyebrow uppercase text-secondary-muted">Model MAE</span>
+              <span id="hor-mae" class="font-metric text-metric-lg text-on-surface tabular-nums">42.8</span>
+              <span class="font-body text-body-sm text-secondary-muted">vs. 61.4 naive</span>
+            </div>
+            <div class="bg-surface-deep/70 border border-outline/20 rounded p-md flex flex-col gap-xs">
+              <span class="font-eyebrow text-eyebrow uppercase text-secondary-muted">Model RMSE</span>
+              <span id="hor-rmse" class="font-metric text-metric-lg text-on-surface tabular-nums">58.2</span>
+              <span class="font-body text-body-sm text-secondary-muted">vs. 84.1 naive</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product & AI Brief Highlights -->
+        <article class="md:col-span-5 bg-surface-elevated border border-outline/20 rounded-lg p-xl flex flex-col justify-between gap-lg">
+          <div class="flex flex-col gap-sm">
+            <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-chart-forecast">SKU &amp; Executive Signals</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-elevated">Facts, metrics, and actions</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-muted">
+              Separate observed demand shifts from statistical noise. Identify top-performing SKUs and declining items before stockouts or overstock occur.
+            </p>
+          </div>
+          <div class="flex flex-col gap-sm pt-md border-t border-outline/20">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-sm text-on-surface">Merino Crewneck Knit (NC-1042)</span>
+              <span class="font-metric text-metric-sm text-chart-forecast tabular-nums">+8.1%</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-sm text-on-surface">Brushed Cotton Scarf (NC-5012)</span>
+              <span class="font-metric text-metric-sm text-warning tabular-nums">-14.2%</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Who It Is For -->
+    <section id="audience" class="max-w-[1200px] mx-auto px-lg lg:px-2xl py-3xl border-b border-outline/20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-start">
+        <div class="lg:col-span-4">
+          <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-secondary-muted">Who it is for</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface mt-sm text-balance">
+            Designed for teams who steward inventory.
+          </h2>
+        </div>
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-md">
+          <div class="bg-surface-elevated border border-outline/20 rounded-md p-lg flex flex-col gap-xs">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-elevated">Retail businesses</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-muted">Plan store replenishment using weekly SKU demand signals rather than end-of-month guesswork.</p>
+          </div>
+          <div class="bg-surface-elevated border border-outline/20 rounded-md p-lg flex flex-col gap-xs">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-elevated">E-commerce operators</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-muted">Track shifting online velocity and anticipate short-term demand spikes across catalogs.</p>
+          </div>
+          <div class="bg-surface-elevated border border-outline/20 rounded-md p-lg flex flex-col gap-xs">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-elevated">Wholesalers</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-muted">Evaluate bulk order patterns and spot declining product lines early.</p>
+          </div>
+          <div class="bg-surface-elevated border border-outline/20 rounded-md p-lg flex flex-col gap-xs">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-elevated">Inventory analysts</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-muted">Inspect MAE, RMSE, and baseline comparisons with full methodological transparency.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Cinematic CTA -->
+    <section class="max-w-[1200px] mx-auto px-lg lg:px-2xl py-3xl">
+      <div class="bg-surface-elevated border border-outline/25 rounded-lg p-xl lg:p-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-xl">
+        <div class="flex flex-col gap-sm max-w-xl">
+          <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-chart-forecast">Get started</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface-elevated text-balance">
+            Make your sales history more meaningful.
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-muted">
+            Create a workspace, upload your first historical dataset, and evaluate a 3-week forecast in minutes.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-md shrink-0">
+          <a href="../auth/Auth.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-md py-sm rounded bg-surface-deep text-on-surface border border-outline/20 hover:bg-primary-tint hover:text-on-primary-tint transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign in</span>
+          </a>
+          <a href="../auth/Auth.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Create workspace</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-surface-deep border-t border-outline/20">
+    <div class="max-w-[1200px] mx-auto px-lg lg:px-2xl py-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-lg">
+      <div class="flex items-center gap-sm">
+        <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">DemandLens</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-muted">© 2026 DemandLens</span>
+      </div>
+      <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-lg">
+        <a href="#signal-stage" class="font-body text-body-sm text-secondary-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">Signal Studio</a>
+        <a href="#workflow" class="font-body text-body-sm text-secondary-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">Workflow</a>
+        <a href="#capabilities" class="font-body text-body-sm text-secondary-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">Capabilities</a>
+        <a href="../auth/Auth.html" class="font-body text-body-sm text-secondary-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">Sign in</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const businesses = [
+      {
+        dataset: 'north_coast_q3_sales.csv · 18,420 rows',
+        title: 'North Coast Supply — Weekly Outlook',
+        avg: '14,820',
+        next: '15,490',
+        mae: '42.8',
+        histPath: 'M 40 124 L 110 116 L 180 120 L 250 102 L 320 108 L 390 92 L 460 80',
+        fcstPath: 'M 460 80 L 515 70 L 568 60 L 620 50',
+        naivePath: 'M 40 112 L 460 92 L 620 92',
+        splitY: 80,
+        endY: 50,
+        brief: 'Merino knitwear and waxed carry goods lead a +4.5% projected lift; model outperforms naive baseline by 30.3% on MAE.'
+      },
+      {
+        dataset: 'harborline_home_fy26.xlsx · 24,180 rows',
+        title: 'Harborline Home — Weekly Outlook',
+        avg: '9,640',
+        next: '10,310',
+        mae: '31.4',
+        histPath: 'M 40 132 L 110 126 L 180 112 L 250 118 L 320 98 L 390 90 L 460 72',
+        fcstPath: 'M 460 72 L 515 62 L 568 54 L 620 42',
+        naivePath: 'M 40 122 L 460 100 L 620 100',
+        splitY: 72,
+        endY: 42,
+        brief: 'Stoneware and linen dining lines show sustained 4-week acceleration; safety stock increase recommended for top 6 SKUs.'
+      },
+      {
+        dataset: 'pacific_pantry_weekly.csv · 12,950 rows',
+        title: 'Pacific Pantry — Weekly Outlook',
+        avg: '21,150',
+        next: '21,890',
+        mae: '54.2',
+        histPath: 'M 40 108 L 110 104 L 180 110 L 250 96 L 320 100 L 390 88 L 460 84',
+        fcstPath: 'M 460 84 L 515 76 L 568 70 L 620 64',
+        naivePath: 'M 40 104 L 460 96 L 620 96',
+        splitY: 84,
+        endY: 64,
+        brief: 'Whole-bean subscription replenishment remains steady with +3.5% holiday lift; seasonal tea blends flagged for watchlist.'
+      }
+    ];
+
+    function selectBusiness(idx) {
+      const b = businesses[idx];
+      document.getElementById('biz-dataset').textContent = b.dataset;
+      document.getElementById('biz-title').textContent = b.title;
+      document.getElementById('biz-avg').textContent = b.avg;
+      document.getElementById('biz-next').textContent = b.next;
+      document.getElementById('biz-mae').textContent = b.mae;
+      document.getElementById('biz-brief').textContent = b.brief;
+      document.getElementById('hero-hist-path').setAttribute('d', b.histPath);
+      document.getElementById('hero-fcst-path').setAttribute('d', b.fcstPath);
+      document.getElementById('hero-naive-path').setAttribute('d', b.naivePath);
+      document.getElementById('hero-split-dot').setAttribute('cy', b.splitY);
+      document.getElementById('hero-end-dot').setAttribute('cy', b.endY);
+
+      for (let i = 0; i < 3; i++) {
+        const btn = document.getElementById('biz-btn-' + i);
+        if (i === idx) {
+          btn.setAttribute('aria-selected', 'true');
+          btn.className = 'px-sm py-xs rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer';
+        } else {
+          btn.setAttribute('aria-selected', 'false');
+          btn.className = 'px-sm py-xs rounded text-secondary-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer';
+        }
+      }
+    }
+
+    const stages = [
+      {
+        eyebrow: 'Stage 01 · Data Ingestion',
+        title: 'Import CSV or XLSX sales ledgers',
+        desc: 'Drop in POS, ERP, or e-commerce exports. DemandLens automatically detects date, SKU, and quantity columns while preserving multi-business separation.',
+        m1l: 'Detected format', m1v: 'CSV / XLSX',
+        m2l: 'Required fields', m2v: 'Date · SKU · Qty',
+        m3l: 'Validation', m3v: '100% typed',
+        foot: 'Supports weekly or daily transactional exports up to 500k rows.'
+      },
+      {
+        eyebrow: 'Stage 02 · Data Preparation',
+        title: 'Clean anomalies and align weekly buckets',
+        desc: 'Missing dates, duplicate rows, and negative return spikes are flagged in an auditable cleaning report before any model runs.',
+        m1l: 'Bucket cadence', m1v: 'ISO Weekly',
+        m2l: 'Outlier handling', m2v: 'Flagged',
+        m3l: 'Audit trail', m3v: 'Full log',
+        foot: 'Every cleaned row is traceable back to your original upload.'
+      },
+      {
+        eyebrow: 'Stage 03 · SKU Analysis',
+        title: 'Isolate rising and declining products',
+        desc: 'Rank your active catalog by weekly velocity, spot accelerating winners, and surface declining items before inventory ties up capital.',
+        m1l: 'Active SKUs', m1v: '312 tracked',
+        m2l: 'Top mover', m2v: '+8.1% wk',
+        m3l: 'Watchlist', m3v: '3 declining',
+        foot: 'Filter trajectories by category, velocity tier, or season.'
+      },
+      {
+        eyebrow: 'Stage 04 · Demand Forecasting',
+        title: 'Project 1 to 3-week demand horizons',
+        desc: 'Generate SKU-level and aggregate weekly forecasts with clear visual separation between observed history and projected expectations.',
+        m1l: 'Horizon window', m1v: '1–3 Weeks',
+        m2l: 'Next-wk total', m2v: '15,490 units',
+        m3l: 'Granularity', m3v: 'SKU & Total',
+        foot: 'Re-run projections instantly whenever a new weekly export arrives.'
+      },
+      {
+        eyebrow: 'Stage 05 · Forecast Evaluation',
+        title: 'Benchmark every run against naive baselines',
+        desc: 'Review holdout MAE and RMSE side by side with a naive baseline so your team knows exact forecast reliability before committing.',
+        m1l: 'Model MAE', m1v: '42.8 units',
+        m2l: 'Naive MAE', m2v: '61.4 units',
+        m3l: 'Error reduction', m3v: '-30.3%',
+        foot: 'Measured over a rolling 4-week out-of-sample holdout window.'
+      },
+      {
+        eyebrow: 'Stage 06 · AI Executive Briefs',
+        title: 'Translate numbers into calm decisions',
+        desc: 'Structured weekly summaries separate observed facts, calculated metrics, and suggested replenishment actions for operations leads.',
+        m1l: 'Brief structure', m1v: '3 sections',
+        m2l: 'Action items', m2v: 'SKU-linked',
+        m3l: 'Export', m3v: 'PDF / CSV',
+        foot: 'Written in plain, institutional language without hype or noise.'
+      }
+    ];
+
+    function selectStage(idx) {
+      const s = stages[idx];
+      document.getElementById('stage-eyebrow').textContent = s.eyebrow;
+      document.getElementById('stage-title').textContent = s.title;
+      document.getElementById('stage-desc').textContent = s.desc;
+      document.getElementById('stage-m1-label').textContent = s.m1l;
+      document.getElementById('stage-m1-val').textContent = s.m1v;
+      document.getElementById('stage-m2-label').textContent = s.m2l;
+      document.getElementById('stage-m2-val').textContent = s.m2v;
+      document.getElementById('stage-m3-label').textContent = s.m3l;
+      document.getElementById('stage-m3-val').textContent = s.m3v;
+      document.getElementById('stage-foot').textContent = s.foot;
+
+      for (let i = 0; i < 6; i++) {
+        const btn = document.getElementById('stage-btn-' + i);
+        const num = btn.querySelector('span.font-metric');
+        const icon = btn.querySelector('span.material-symbols-outlined');
+        if (i === idx) {
+          btn.className = 'text-left p-md rounded-md bg-surface-elevated border border-chart-forecast/60 flex items-center justify-between gap-md transition-colors duration-state-change ease-state-change cursor-pointer';
+          num.className = 'font-metric text-metric-sm text-chart-forecast';
+          icon.className = 'material-symbols-outlined text-[18px] text-chart-forecast';
+        } else {
+          btn.className = 'text-left p-md rounded-md bg-surface-deep border border-outline/20 hover:bg-surface-elevated flex items-center justify-between gap-md transition-colors duration-state-change ease-state-change cursor-pointer';
+          num.className = 'font-metric text-metric-sm text-secondary-muted';
+          icon.className = 'material-symbols-outlined text-[18px] text-secondary-muted';
+        }
+      }
+    }
+
+    const horizons = {
+      1: { title: '1-Week Aggregate Demand Outlook', badge: '+4.5% lift', vol: '15,490', mae: '38.4', rmse: '51.9' },
+      2: { title: '2-Week Aggregate Demand Outlook', badge: '+5.0% lift', vol: '31,330', mae: '40.6', rmse: '55.1' },
+      3: { title: '3-Week Aggregate Demand Outlook', badge: '+5.4% lift', vol: '47,450', mae: '42.8', rmse: '58.2' }
+    };
+
+    function setHorizon(w) {
+      const h = horizons[w];
+      document.getElementById('hor-title').textContent = h.title;
+      document.getElementById('hor-badge').textContent = h.badge;
+      document.getElementById('hor-vol').textContent = h.vol;
+      document.getElementById('hor-mae').textContent = h.mae;
+      document.getElementById('hor-rmse').textContent = h.rmse;
+
+      for (let i = 1; i <= 3; i++) {
+        const btn = document.getElementById('hor-' + i);
+        if (i === w) {
+          btn.className = 'px-md py-xs rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer';
+        } else {
+          btn.className = 'px-md py-xs rounded text-secondary-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer';
+        }
+      }
+    }
+  </script>
+
+
+
+</body></html>

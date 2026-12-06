@@ -1,0 +1,391 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Datasets — DemandLens</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#212A31',
+        'on-canvas': '#D3D9D4',
+        'surface': '#212A31',
+        'on-surface': '#D3D9D4',
+        'surface-elevated': '#2E3944',
+        'on-surface-elevated': '#D3D9D4',
+        'surface-deep': '#141D23',
+        'on-surface-deep': '#D3D9D4',
+        'primary': '#124E66',
+        'on-primary': '#F6FDFF',
+        'primary-hover': '#0F4C64',
+        'primary-tint': '#2F647D',
+        'on-primary-tint': '#F6FDFF',
+        'secondary': '#748D92',
+        'on-secondary': '#051F23',
+        'secondary-muted': '#96B0B5',
+        'outline': '#748D92',
+        'outline-subtle': '#334B4F',
+        'chart-historical': '#4A7D97',
+        'chart-forecast': '#8FC0DA',
+        'chart-baseline': '#748D92',
+        'warning': '#E0B484',
+        'on-warning': '#2B1700',
+        'error': '#FFA399',
+        'on-error': '#410002',
+        'success': '#8FC0DA',
+        'on-success': '#001E2B',
+      },
+      borderRadius: {
+        'DEFAULT': '6px',
+        'sm': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '80px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'eyebrow': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'metric': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'eyebrow': ['11px', { lineHeight: '16px', letterSpacing: '1.5px', fontWeight: '600' }],
+        'metric-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'metric-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'metric-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Playfair+Display:wght@700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-canvas font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Left Sidebar -->
+  <aside class="hidden lg:flex w-60 shrink-0 bg-surface-deep border-r border-outline/20 min-h-[1024px] flex-col justify-between p-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-xl">
+      <div class="px-sm pt-xs flex items-center gap-sm">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="4" stroke="#748D92" stroke-width="1.5"></rect>
+          <path d="M5 15.5L9.5 11.5L13.5 13.5L19 7.5" stroke="#8FC0DA" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="19" cy="7.5" r="2" fill="#8FC0DA"></circle>
+        </svg>
+        <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">DemandLens</span>
+      </div>
+
+      <nav aria-label="Workspace navigation" class="flex flex-col gap-xs">
+        <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-secondary-muted px-sm pb-xs">Workspace</span>
+        <a href="#overview" class="flex items-center gap-sm px-sm py-sm rounded-md text-secondary-muted hover:text-on-surface hover:bg-surface-elevated/50 transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Overview</span>
+        </a>
+        <a href="#datasets" aria-current="page" class="flex items-center gap-sm px-sm py-sm rounded-md bg-primary-tint/30 text-on-surface border border-chart-forecast/30 transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px] text-chart-forecast" aria-hidden="true">database</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Datasets</span>
+        </a>
+        <a href="#products" class="flex items-center gap-sm px-sm py-sm rounded-md text-secondary-muted hover:text-on-surface hover:bg-surface-elevated/50 transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Products</span>
+        </a>
+        <a href="#forecasts" class="flex items-center gap-sm px-sm py-sm rounded-md text-secondary-muted hover:text-on-surface hover:bg-surface-elevated/50 transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">trending_up</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Forecasts</span>
+        </a>
+        <a href="#insights" class="flex items-center gap-sm px-sm py-sm rounded-md text-secondary-muted hover:text-on-surface hover:bg-surface-elevated/50 transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">insights</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Insights</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="flex flex-col gap-xs pt-md border-t border-outline/20">
+      <a href="#settings" class="flex items-center gap-sm px-sm py-sm rounded-md text-secondary-muted hover:text-on-surface hover:bg-surface-elevated/50 transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Settings</span>
+      </a>
+      <div class="px-sm py-sm flex items-center gap-sm">
+        <div class="w-8 h-8 rounded bg-primary-tint/40 border border-outline/25 flex items-center justify-center shrink-0">
+          <span class="font-label text-label-md text-on-surface">EV</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Elena Vance</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-muted truncate">Operations Lead</span>
+        </div>
+      </div>
+      <a href="#signout" class="flex items-center gap-sm px-sm py-sm rounded-md text-secondary-muted hover:text-on-surface hover:bg-surface-elevated/50 transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Sign out</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Column -->
+  <div class="flex-1 flex flex-col min-w-0">
+
+    <!-- Contextual Top Navigation -->
+    <header class="h-16 bg-surface-deep/60 border-b border-outline/20 px-lg lg:px-xl flex items-center justify-between gap-md">
+      <div class="flex items-center gap-sm min-w-0">
+        <button type="button" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline/20 text-secondary-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+        <nav aria-label="Breadcrumb" class="flex items-center gap-xs text-body-sm min-w-0 truncate">
+          <span class="text-secondary-muted">Workspace</span>
+          <span class="text-secondary-muted">/</span>
+          <span class="text-on-surface font-medium truncate">Datasets</span>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-sm shrink-0">
+        <label class="hidden sm:flex items-center gap-xs bg-surface-elevated border border-outline/20 rounded px-sm py-xs">
+          <span class="material-symbols-outlined text-[16px] text-secondary-muted" aria-hidden="true">business</span>
+          <select aria-label="Select business workspace" class="bg-transparent border-0 p-0 pr-lg font-label text-label-md text-on-surface focus:ring-0">
+            <option>North Coast Supply Co.</option>
+            <option>Harborline Retail Group</option>
+          </select>
+        </label>
+
+        <label class="hidden md:flex items-center gap-xs bg-surface-elevated border border-outline/20 rounded px-sm py-xs">
+          <span class="material-symbols-outlined text-[16px] text-chart-forecast" aria-hidden="true">dataset</span>
+          <select aria-label="Select active dataset" class="bg-transparent border-0 p-0 pr-lg font-metric text-metric-sm text-on-surface focus:ring-0">
+            <option>north_coast_q3_sales.csv</option>
+            <option>north_coast_h1_archive.xlsx</option>
+          </select>
+        </label>
+
+        <!-- COMPONENT: button-with-icon -->
+        <a href="#upload" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chart-forecast transition-colors duration-state-change ease-state-change shrink-0 whitespace-nowrap">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload_file</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Upload dataset</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Workspace Content -->
+    <main class="flex-1 p-lg lg:p-xl max-w-[1360px] w-full mx-auto flex flex-col gap-xl">
+
+      <!-- Page Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-md pb-md border-b border-outline/20">
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-secondary-muted">Data Management</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+            Sales Datasets
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-muted">
+            Upload historical sales ledgers, map required columns, and select the active dataset for forecasting.
+          </p>
+        </div>
+      </div>
+
+      <!-- CSV/XLSX Drag-and-Drop Area -->
+      <section aria-label="Upload sales dataset" class="bg-surface-elevated border border-dashed border-outline/40 rounded-md p-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-lg hover:border-chart-forecast/60 transition-colors duration-state-change ease-state-change">
+        <div class="flex items-start gap-md">
+          <div class="w-11 h-11 rounded bg-surface-deep border border-outline/20 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px] text-chart-forecast" aria-hidden="true">cloud_upload</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-elevated">Drop CSV or XLSX sales file here</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-muted">
+              Supports <span class="font-metric text-on-surface">.csv</span> and <span class="font-metric text-on-surface">.xlsx</span> up to <span class="font-metric text-on-surface">50 MB</span>. Required columns: Date, Product/SKU, and Quantity.
+            </p>
+          </div>
+        </div>
+        <!-- COMPONENT: button-primary -->
+        <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chart-forecast transition-colors duration-state-change ease-state-change shrink-0">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Select file</span>
+        </button>
+      </section>
+
+      <!-- Dataset Listing Table -->
+      <section class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Uploaded Datasets</h2>
+          <span class="font-metric text-metric-sm text-secondary-muted tabular-nums">5 datasets</span>
+        </div>
+
+        <!-- COMPONENT: table-interactive -->
+        <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-surface-elevated border border-outline/20 rounded-md overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[780px]">
+            <thead>
+              <tr class="border-b border-outline/20 bg-surface-deep/50">
+                <th scope="col" class="py-sm px-md text-secondary-muted uppercase"><span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow">Dataset filename</span></th>
+                <th scope="col" class="py-sm px-md text-secondary-muted uppercase"><span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow">Upload date</span></th>
+                <th scope="col" class="py-sm px-md text-secondary-muted uppercase text-right"><span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow">Row count</span></th>
+                <th scope="col" class="py-sm px-md text-secondary-muted uppercase"><span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow">Status</span></th>
+                <th scope="col" class="py-sm px-md text-secondary-muted uppercase text-right"><span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline/15">
+              <!-- Active Processed Dataset -->
+              <tr class="bg-primary-tint/10">
+                <td class="py-md px-md">
+                  <div class="flex items-center gap-sm">
+                    <span class="font-metric text-metric-sm text-on-surface-elevated">north_coast_q3_sales.csv</span>
+                    <span class="inline-flex items-center px-sm py-xs rounded bg-primary text-on-primary font-label text-label-md">Active</span>
+                  </div>
+                </td>
+                <td class="py-md px-md font-metric text-metric-sm text-secondary-muted tabular-nums">Dec 6, 2026</td>
+                <td class="py-md px-md font-metric text-metric-sm text-on-surface-elevated text-right tabular-nums">18,420</td>
+                <td class="py-md px-md">
+                  <!-- COMPONENT: badge-status -->
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-sm py-xs rounded bg-primary-tint/30 text-chart-forecast border border-chart-forecast/30">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Processed</span>
+                  </span>
+                </td>
+                <td class="py-md px-md text-right">
+                  <div class="inline-flex items-center gap-sm">
+                    <button type="button" class="font-label text-label-md text-chart-forecast hover:underline">Processing report</button>
+                    <button type="button" class="font-label text-label-md text-secondary-muted hover:text-on-surface">Mapping</button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Mapping Required -->
+              <tr class="hover:bg-surface-deep/40 transition-colors duration-state-change ease-state-change">
+                <td class="py-md px-md font-metric text-metric-sm text-on-surface-elevated">north_coast_q4_pos_export.xlsx</td>
+                <td class="py-md px-md font-metric text-metric-sm text-secondary-muted tabular-nums">Dec 5, 2026</td>
+                <td class="py-md px-md font-metric text-metric-sm text-on-surface-elevated text-right tabular-nums">6,190</td>
+                <td class="py-md px-md">
+                  <!-- COMPONENT: badge-warning -->
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-sm py-xs rounded bg-warning/15 text-warning border border-warning/30 whitespace-nowrap">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Mapping required</span>
+                  </span>
+                </td>
+                <td class="py-md px-md text-right">
+                  <a href="#mapping" class="inline-flex items-center px-sm py-xs rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md transition-colors duration-state-change ease-state-change">Map columns</a>
+                </td>
+              </tr>
+
+              <!-- Processing -->
+              <tr class="hover:bg-surface-deep/40 transition-colors duration-state-change ease-state-change">
+                <td class="py-md px-md font-metric text-metric-sm text-on-surface-elevated">harborline_november_ledger.csv</td>
+                <td class="py-md px-md font-metric text-metric-sm text-secondary-muted tabular-nums">Dec 5, 2026</td>
+                <td class="py-md px-md font-metric text-metric-sm text-on-surface-elevated text-right tabular-nums">11,040</td>
+                <td class="py-md px-md">
+                  <span role="status" class="inline-flex items-center px-sm py-xs rounded bg-surface-deep text-on-surface border border-outline/25">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Processing</span>
+                  </span>
+                </td>
+                <td class="py-md px-md text-right">
+                  <span class="font-body text-body-sm text-secondary-muted">Validating rows...</span>
+                </td>
+              </tr>
+
+              <!-- Processed (Inactive) -->
+              <tr class="hover:bg-surface-deep/40 transition-colors duration-state-change ease-state-change">
+                <td class="py-md px-md font-metric text-metric-sm text-on-surface-elevated">north_coast_h1_archive.xlsx</td>
+                <td class="py-md px-md font-metric text-metric-sm text-secondary-muted tabular-nums">Nov 18, 2026</td>
+                <td class="py-md px-md font-metric text-metric-sm text-on-surface-elevated text-right tabular-nums">24,815</td>
+                <td class="py-md px-md">
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-sm py-xs rounded bg-primary-tint/30 text-chart-forecast border border-chart-forecast/30">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Processed</span>
+                  </span>
+                </td>
+                <td class="py-md px-md text-right">
+                  <div class="inline-flex items-center gap-sm">
+                    <button type="button" class="font-label text-label-md text-on-surface hover:text-chart-forecast">Set active</button>
+                    <button type="button" class="font-label text-label-md text-secondary-muted hover:text-on-surface">Report</button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Failed -->
+              <tr class="hover:bg-surface-deep/40 transition-colors duration-state-change ease-state-change">
+                <td class="py-md px-md font-metric text-metric-sm text-on-surface-elevated">legacy_sku_export_raw.csv</td>
+                <td class="py-md px-md font-metric text-metric-sm text-secondary-muted tabular-nums">Nov 12, 2026</td>
+                <td class="py-md px-md font-metric text-metric-sm text-secondary-muted text-right tabular-nums">412</td>
+                <td class="py-md px-md">
+                  <!-- COMPONENT: badge-error -->
+                  <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-sm py-xs rounded bg-error/15 text-error border border-error/30">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Failed</span>
+                  </span>
+                </td>
+                <td class="py-md px-md text-right">
+                  <button type="button" class="font-label text-label-md text-error hover:underline">Inspect error</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Active Dataset Processing Report -->
+      <section class="bg-surface-deep border border-outline/20 rounded-md p-lg flex flex-col gap-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm border-b border-outline/20 pb-md">
+          <div>
+            <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-chart-forecast">Processing Report</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">north_coast_q3_sales.csv</h3>
+          </div>
+          <span class="font-metric text-metric-sm text-secondary-muted">Completed Dec 6, 2026 · 03:14 UTC</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-lg">
+          <div class="flex flex-col gap-xs">
+            <span class="font-eyebrow text-eyebrow uppercase text-secondary-muted">Valid rows ingested</span>
+            <span class="font-metric text-metric-md text-on-surface tabular-nums">18,420 / 18,452</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span class="font-eyebrow text-eyebrow uppercase text-secondary-muted">Rows cleaned</span>
+            <span class="font-metric text-metric-md text-warning tabular-nums">32 null-date rows dropped</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span class="font-eyebrow text-eyebrow uppercase text-secondary-muted">Mapped schema</span>
+            <span class="font-metric text-metric-md text-chart-forecast">order_date · sku_id · units_sold</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+
+</body></html>

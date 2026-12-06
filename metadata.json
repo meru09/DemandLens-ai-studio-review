@@ -1,0 +1,8 @@
+{
+  "name": "DemandLens",
+  "description": "A Web-Based Sales and Demand Forecasting Platform for Small and Medium-Sized Businesses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

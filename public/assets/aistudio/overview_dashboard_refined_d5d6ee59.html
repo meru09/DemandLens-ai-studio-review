@@ -1,0 +1,528 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview (Refined) — DemandLens</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#212A31',
+        'on-canvas': '#D3D9D4',
+        'surface': '#212A31',
+        'on-surface': '#D3D9D4',
+        'surface-elevated': '#2E3944',
+        'on-surface-elevated': '#D3D9D4',
+        'surface-deep': '#141D23',
+        'on-surface-deep': '#D3D9D4',
+        'primary': '#124E66',
+        'on-primary': '#F6FDFF',
+        'primary-hover': '#0F4C64',
+        'primary-tint': '#2F647D',
+        'on-primary-tint': '#F6FDFF',
+        'secondary': '#748D92',
+        'on-secondary': '#051F23',
+        'secondary-muted': '#96B0B5',
+        'outline': '#748D92',
+        'outline-subtle': '#334B4F',
+        'chart-historical': '#4A7D97',
+        'chart-forecast': '#8FC0DA',
+        'chart-baseline': '#748D92',
+        'warning': '#E0B484',
+        'on-warning': '#2B1700',
+        'error': '#FFA399',
+        'on-error': '#410002',
+        'success': '#8FC0DA',
+        'on-success': '#001E2B',
+      },
+      borderRadius: {
+        'DEFAULT': '6px',
+        'sm': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '80px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'eyebrow': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'metric': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'eyebrow': ['11px', { lineHeight: '16px', letterSpacing: '1.5px', fontWeight: '600' }],
+        'metric-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'metric-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'metric-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Playfair+Display:wght@700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-canvas font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Left Sidebar (Shared Application Shell) -->
+  <aside class="hidden lg:flex w-60 shrink-0 bg-surface-deep border-r border-outline/20 min-h-[1024px] flex-col justify-between p-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-xl">
+      <div class="px-sm pt-xs flex items-center gap-sm">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="4" stroke="#748D92" stroke-width="1.5"></rect>
+          <path d="M5 15.5L9.5 11.5L13.5 13.5L19 7.5" stroke="#8FC0DA" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="19" cy="7.5" r="2" fill="#8FC0DA"></circle>
+        </svg>
+        <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">DemandLens</span>
+      </div>
+
+      <nav aria-label="Workspace navigation" class="flex flex-col gap-xs">
+        <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-secondary-muted px-sm pb-xs">Workspace</span>
+        <a href="#overview" aria-current="page" class="flex items-center gap-sm px-sm py-sm rounded-md bg-primary-tint/30 text-on-surface border border-chart-forecast/30 transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px] text-chart-forecast" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Overview</span>
+        </a>
+        <a href="#datasets" class="flex items-center gap-sm px-sm py-sm rounded-md text-secondary-muted hover:text-on-surface hover:bg-surface-elevated/50 transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">database</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Datasets</span>
+        </a>
+        <a href="#products" class="flex items-center gap-sm px-sm py-sm rounded-md text-secondary-muted hover:text-on-surface hover:bg-surface-elevated/50 transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Products</span>
+        </a>
+        <a href="#forecasts" class="flex items-center gap-sm px-sm py-sm rounded-md text-secondary-muted hover:text-on-surface hover:bg-surface-elevated/50 transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">trending_up</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Forecasts</span>
+        </a>
+        <a href="#insights" class="flex items-center gap-sm px-sm py-sm rounded-md text-secondary-muted hover:text-on-surface hover:bg-surface-elevated/50 transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">insights</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Insights</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="flex flex-col gap-xs pt-md border-t border-outline/20">
+      <a href="#settings" class="flex items-center gap-sm px-sm py-sm rounded-md text-secondary-muted hover:text-on-surface hover:bg-surface-elevated/50 transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Settings</span>
+      </a>
+      <div class="px-sm py-sm flex items-center gap-sm">
+        <div class="w-8 h-8 rounded bg-primary-tint/40 border border-outline/25 flex items-center justify-center shrink-0">
+          <span class="font-label text-label-md text-on-surface">EV</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Elena Vance</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-muted truncate">Operations Lead</span>
+        </div>
+      </div>
+      <a href="#signout" class="flex items-center gap-sm px-sm py-sm rounded-md text-secondary-muted hover:text-on-surface hover:bg-surface-elevated/50 transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Sign out</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Column -->
+  <div class="flex-1 flex flex-col min-w-0">
+
+    <!-- Contextual Top Navigation -->
+    <header class="h-16 bg-surface-deep/60 border-b border-outline/20 px-lg lg:px-xl flex items-center justify-between gap-md">
+      <div class="flex items-center gap-sm min-w-0">
+        <button type="button" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline/20 text-secondary-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+        <nav aria-label="Breadcrumb" class="flex items-center gap-xs text-body-sm min-w-0 truncate">
+          <span class="text-secondary-muted">Workspace</span>
+          <span class="text-secondary-muted">/</span>
+          <span class="text-on-surface font-medium truncate">Overview</span>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-sm shrink-0">
+        <label class="hidden sm:flex items-center gap-xs bg-surface-elevated border border-outline/20 rounded px-sm py-xs">
+          <span class="material-symbols-outlined text-[16px] text-secondary-muted" aria-hidden="true">business</span>
+          <select aria-label="Select business workspace" class="bg-transparent border-0 p-0 pr-lg font-label text-label-md text-on-surface focus:ring-0">
+            <option>North Coast Supply Co.</option>
+            <option>Harborline Retail Group</option>
+          </select>
+        </label>
+
+        <label class="hidden md:flex items-center gap-xs bg-surface-elevated border border-outline/20 rounded px-sm py-xs">
+          <span class="material-symbols-outlined text-[16px] text-chart-forecast" aria-hidden="true">dataset</span>
+          <select aria-label="Select active dataset" class="bg-transparent border-0 p-0 pr-lg font-metric text-metric-sm text-on-surface focus:ring-0">
+            <option>north_coast_q3_sales.csv</option>
+            <option>north_coast_h1_archive.xlsx</option>
+          </select>
+        </label>
+
+        <!-- COMPONENT: button-with-icon -->
+        <a href="#upload" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chart-forecast transition-colors duration-state-change ease-state-change shrink-0 whitespace-nowrap">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload_file</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Upload dataset</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Workspace Content -->
+    <main class="flex-1 p-lg lg:p-xl max-w-[1360px] w-full mx-auto flex flex-col gap-xl">
+
+      <!-- Editorial Page Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-md pb-lg border-b border-outline/20">
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-secondary-muted">North Coast Supply Co. · Sample Workspace</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+            Demand Overview
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-muted">
+            Welcome back, Elena. Reviewing <span class="font-metric text-metric-sm text-on-surface">north_coast_q3_sales.csv</span> processed <span class="font-metric text-metric-sm text-on-surface">Dec 6, 2026</span>.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <!-- COMPONENT: badge-status -->
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded bg-primary-tint/30 text-chart-forecast border border-chart-forecast/30 whitespace-nowrap">
+            <span data-design-text-token="label-md" class="font-label text-label-md">18,420 rows verified</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- 4 Separated Primary KPI Cards -->
+      <section aria-label="Key demand metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-lg items-stretch">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-elevated border border-outline/20 rounded-md p-lg flex flex-col justify-between gap-md">
+          <header class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-secondary-muted">Total units sold</span>
+            <span class="material-symbols-outlined text-[18px] text-secondary-muted" aria-hidden="true">shopping_bag</span>
+          </header>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="metric-lg" class="font-metric text-metric-lg text-on-surface-elevated tabular-nums">192,660</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-muted">13-week history</span>
+          </div>
+        </article>
+
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-elevated border border-outline/20 rounded-md p-lg flex flex-col justify-between gap-md">
+          <header class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-secondary-muted">Product count</span>
+            <span class="material-symbols-outlined text-[18px] text-secondary-muted" aria-hidden="true">inventory_2</span>
+          </header>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="metric-lg" class="font-metric text-metric-lg text-on-surface-elevated tabular-nums">312</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-muted">active SKUs</span>
+          </div>
+        </article>
+
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-elevated border border-outline/20 rounded-md p-lg flex flex-col justify-between gap-md">
+          <header class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-secondary-muted">Weekly average</span>
+            <span class="material-symbols-outlined text-[18px] text-secondary-muted" aria-hidden="true">analytics</span>
+          </header>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="metric-lg" class="font-metric text-metric-lg text-on-surface-elevated tabular-nums">14,820</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-muted">units / week</span>
+          </div>
+        </article>
+
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-elevated border border-outline/20 rounded-md p-lg flex flex-col justify-between gap-md">
+          <header class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-chart-forecast">Next-week outlook</span>
+            <span class="material-symbols-outlined text-[18px] text-chart-forecast" aria-hidden="true">trending_up</span>
+          </header>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="metric-lg" class="font-metric text-metric-lg text-chart-forecast tabular-nums">15,490</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-chart-forecast font-metric tabular-nums">+4.5% vs. avg</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Hero Analytics Band (8 cols Chart + Forecast Evaluation | 4 cols Intelligence Rail) -->
+      <section aria-label="Primary demand outlook and executive summary" class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+
+        <!-- Left 8 cols: Chart Centerpiece + Forecast Evaluation -->
+        <div class="lg:col-span-8 h-full flex flex-col gap-lg">
+          <div class="flex-1 bg-surface-elevated border border-outline/20 rounded-lg p-lg lg:p-xl flex flex-col justify-between gap-lg">
+            <!-- Chart Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-elevated">Historical vs. Forecasted Demand</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-muted">Weekly unit volume with 3-week horizon and naive baseline.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-md">
+                <span class="inline-flex items-center gap-xs font-body text-body-sm text-on-surface">
+                  <span class="w-3 h-0.5 bg-chart-historical inline-block"></span> Historical
+                </span>
+                <span class="inline-flex items-center gap-xs font-body text-body-sm text-chart-forecast">
+                  <span class="w-3 h-0.5 border-t-2 border-dashed border-chart-forecast inline-block"></span> Forecast
+                </span>
+                <span class="inline-flex items-center gap-xs font-body text-body-sm text-secondary-muted">
+                  <span class="w-3 h-0.5 border-t border-dotted border-chart-baseline inline-block"></span> Naive
+                </span>
+              </div>
+            </div>
+
+            <!-- SVG Chart -->
+            <div class="overflow-x-auto">
+              <div class="min-w-[580px] bg-surface-deep/50 border border-outline/20 rounded-md p-md">
+                <svg viewBox="0 0 820 245" class="w-full h-auto" role="img" aria-label="Historical demand and 3-week forecast chart">
+                  <line x1="52" y1="26" x2="795" y2="26" stroke="#748D92" stroke-opacity="0.15" stroke-width="1"></line>
+                  <line x1="52" y1="78" x2="795" y2="78" stroke="#748D92" stroke-opacity="0.15" stroke-width="1"></line>
+                  <line x1="52" y1="130" x2="795" y2="130" stroke="#748D92" stroke-opacity="0.15" stroke-width="1"></line>
+                  <line x1="52" y1="182" x2="795" y2="182" stroke="#748D92" stroke-opacity="0.15" stroke-width="1"></line>
+                  <line x1="52" y1="212" x2="795" y2="212" stroke="#748D92" stroke-opacity="0.25" stroke-width="1"></line>
+
+                  <text x="44" y="30" text-anchor="end" fill="#96B0B5" font-family="IBM Plex Mono" font-size="10">18,000</text>
+                  <text x="44" y="82" text-anchor="end" fill="#96B0B5" font-family="IBM Plex Mono" font-size="10">16,000</text>
+                  <text x="44" y="134" text-anchor="end" fill="#96B0B5" font-family="IBM Plex Mono" font-size="10">14,000</text>
+                  <text x="44" y="186" text-anchor="end" fill="#96B0B5" font-family="IBM Plex Mono" font-size="10">12,000</text>
+
+                  <rect x="626" y="14" width="169" height="198" fill="#2F647D" fill-opacity="0.12"></rect>
+                  <line x1="626" y1="14" x2="626" y2="212" stroke="#748D92" stroke-opacity="0.6" stroke-dasharray="4 4" stroke-width="1.25"></line>
+                  <text x="634" y="26" fill="#96B0B5" font-family="Plus Jakarta Sans" font-size="9" font-weight="600">FORECAST BOUNDARY</text>
+
+                  <line x1="626" y1="84" x2="782" y2="84" stroke="#748D92" stroke-dasharray="2 4" stroke-width="1.5"></line>
+
+                  <path d="M52 164 L100 148 L148 156 L196 134 L244 140 L292 120 L340 126 L388 106 L436 112 L484 96 L532 102 L580 88 L626 84 L626 212 L52 212 Z" fill="#4A7D97" fill-opacity="0.12"></path>
+                  <path d="M52 164 L100 148 L148 156 L196 134 L244 140 L292 120 L340 126 L388 106 L436 112 L484 96 L532 102 L580 88 L626 84" fill="none" stroke="#4A7D97" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+
+                  <path d="M626 84 L678 74 L730 66 L782 58" fill="none" stroke="#8FC0DA" stroke-width="2.5" stroke-dasharray="6 4" stroke-linecap="round"></path>
+
+                  <circle cx="626" cy="84" r="4" fill="#4A7D97" stroke="#2E3944" stroke-width="2"></circle>
+                  <circle cx="678" cy="74" r="4.5" fill="#8FC0DA" stroke="#2E3944" stroke-width="2"></circle>
+                  <circle cx="730" cy="66" r="4" fill="#8FC0DA" stroke="#2E3944" stroke-width="2"></circle>
+                  <circle cx="782" cy="58" r="4" fill="#8FC0DA" stroke="#2E3944" stroke-width="2"></circle>
+
+                  <g transform="translate(612, 92)">
+                    <rect x="0" y="0" width="144" height="52" rx="6" fill="#2E3944" stroke="#748D92" stroke-opacity="0.35"></rect>
+                    <text x="10" y="18" fill="#96B0B5" font-family="Plus Jakarta Sans" font-size="10" font-weight="600">Week +1 Outlook</text>
+                    <text x="10" y="38" fill="#8FC0DA" font-family="IBM Plex Mono" font-size="13" font-weight="500">15,490 units</text>
+                  </g>
+
+                  <text x="52" y="232" fill="#96B0B5" font-family="IBM Plex Mono" font-size="10">W01</text>
+                  <text x="244" y="232" fill="#96B0B5" font-family="IBM Plex Mono" font-size="10">W05</text>
+                  <text x="436" y="232" fill="#96B0B5" font-family="IBM Plex Mono" font-size="10">W09</text>
+                  <text x="614" y="232" fill="#96B0B5" font-family="IBM Plex Mono" font-size="10">W13</text>
+                  <text x="668" y="232" fill="#8FC0DA" font-family="IBM Plex Mono" font-size="10">W+1</text>
+                  <text x="720" y="232" fill="#8FC0DA" font-family="IBM Plex Mono" font-size="10">W+2</text>
+                  <text x="772" y="232" fill="#8FC0DA" font-family="IBM Plex Mono" font-size="10">W+3</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Forecast Evaluation (Directly below Demand Chart) -->
+          <article class="bg-surface-elevated border border-outline/20 rounded-lg p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-lg">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-secondary-muted">Forecast evaluation</span>
+              <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-elevated">Holdout accuracy</h3>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-muted">Measured over trailing 4-week holdout window</span>
+            </div>
+            <div class="flex items-center gap-md shrink-0">
+              <div class="bg-surface-deep/60 border border-outline/20 rounded px-md py-sm flex flex-col gap-xs">
+                <span class="font-eyebrow text-eyebrow uppercase text-secondary-muted">Model MAE</span>
+                <span class="font-metric text-metric-md text-chart-forecast tabular-nums">42.8 <span class="text-body-sm text-secondary-muted">/ Naive 61.4</span></span>
+              </div>
+              <div class="bg-surface-deep/60 border border-outline/20 rounded px-md py-sm flex flex-col gap-xs">
+                <span class="font-eyebrow text-eyebrow uppercase text-secondary-muted">Model RMSE</span>
+                <span class="font-metric text-metric-md text-chart-forecast tabular-nums">58.2 <span class="text-body-sm text-secondary-muted">/ Naive 84.1</span></span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Right 4 cols: Intelligence Rail (AI Summary + Three-Week Outlook) -->
+        <div class="lg:col-span-4 h-full flex flex-col gap-lg">
+          <!-- AI Executive Summary -->
+          <article class="flex-1 bg-surface-elevated border border-outline/20 rounded-lg p-lg flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-md">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-chart-forecast">AI Executive Summary</span>
+                <a href="#insights" class="font-label text-label-md text-chart-forecast hover:underline">Full brief</a>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-elevated text-pretty">
+                Weekly demand expanded steadily over the past 6 weeks, led by knitwear and carry goods. Next-week volume is projected at <span class="font-metric text-metric-sm text-chart-forecast">15,490</span> units, beating the naive baseline by <span class="font-metric text-metric-sm">30.3%</span> on MAE.
+              </p>
+            </div>
+            <div class="bg-surface-deep/60 border border-outline/20 rounded p-md flex flex-col gap-xs">
+              <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-secondary-muted">Suggested action</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">
+                Increase safety stock for <span class="font-metric">NC-1042</span> and <span class="font-metric">NC-2088</span> ahead of Week +2.
+              </p>
+            </div>
+          </article>
+
+          <!-- Three-week outlook -->
+          <article class="bg-surface-elevated border border-outline/20 rounded-lg p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-elevated">Three-week outlook</h3>
+              <a href="#forecasts" class="font-label text-label-md text-chart-forecast hover:underline">Explore</a>
+            </div>
+            <div class="flex flex-col gap-sm">
+              <div class="flex items-center justify-between py-xs border-b border-outline/15">
+                <span class="font-body text-body-sm text-secondary-muted">Week +1 (Dec 13)</span>
+                <span class="font-metric text-metric-sm text-chart-forecast tabular-nums">15,490 units</span>
+              </div>
+              <div class="flex items-center justify-between py-xs border-b border-outline/15">
+                <span class="font-body text-body-sm text-secondary-muted">Week +2 (Dec 20)</span>
+                <span class="font-metric text-metric-sm text-chart-forecast tabular-nums">15,840 units</span>
+              </div>
+              <div class="flex items-center justify-between py-xs">
+                <span class="font-body text-body-sm text-secondary-muted">Week +3 (Dec 27)</span>
+                <span class="font-metric text-metric-sm text-chart-forecast tabular-nums">16,120 units</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+      </section>
+
+      <!-- Lower Product Intelligence Row (7 cols Top Products | 5 cols Declining Products) -->
+      <section aria-label="Product-level demand highlights" class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+
+        <!-- Left 7 cols: Top-performing products -->
+        <div class="lg:col-span-7 h-full bg-surface-elevated border border-outline/20 rounded-lg p-lg flex flex-col justify-between gap-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-elevated">Top-performing products</h2>
+            <a href="#products" class="font-label text-label-md text-chart-forecast hover:underline">View catalog</a>
+          </div>
+          <!-- COMPONENT: table-standard -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="overflow-x-auto flex-1">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline/20">
+                  <th scope="col" class="py-sm pr-md text-secondary-muted uppercase"><span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow">SKU</span></th>
+                  <th scope="col" class="py-sm pr-md text-secondary-muted uppercase"><span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow">Product</span></th>
+                  <th scope="col" class="py-sm pr-md text-secondary-muted uppercase text-right"><span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow">Weekly avg</span></th>
+                  <th scope="col" class="py-sm text-secondary-muted uppercase text-right"><span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow">Wk +1</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline/15">
+                <tr>
+                  <td class="py-sm pr-md font-metric text-metric-sm text-secondary-muted tabular-nums">NC-1042</td>
+                  <td class="py-sm pr-md font-body text-body-md text-on-surface-elevated">Merino Crewneck Knit</td>
+                  <td class="py-sm pr-md font-metric text-metric-sm text-on-surface-elevated text-right tabular-nums">418</td>
+                  <td class="py-sm font-metric text-metric-sm text-chart-forecast text-right tabular-nums">452 (+8.1%)</td>
+                </tr>
+                <tr>
+                  <td class="py-sm pr-md font-metric text-metric-sm text-secondary-muted tabular-nums">NC-2088</td>
+                  <td class="py-sm pr-md font-body text-body-md text-on-surface-elevated">Waxed Canvas Field Tote</td>
+                  <td class="py-sm pr-md font-metric text-metric-sm text-on-surface-elevated text-right tabular-nums">364</td>
+                  <td class="py-sm font-metric text-metric-sm text-chart-forecast text-right tabular-nums">389 (+6.9%)</td>
+                </tr>
+                <tr>
+                  <td class="py-sm pr-md font-metric text-metric-sm text-secondary-muted tabular-nums">NC-3115</td>
+                  <td class="py-sm pr-md font-body text-body-md text-on-surface-elevated">Stoneware Pour-Over Set</td>
+                  <td class="py-sm pr-md font-metric text-metric-sm text-on-surface-elevated text-right tabular-nums">295</td>
+                  <td class="py-sm font-metric text-metric-sm text-chart-forecast text-right tabular-nums">312 (+5.8%)</td>
+                </tr>
+                <tr>
+                  <td class="py-sm pr-md font-metric text-metric-sm text-secondary-muted tabular-nums">NC-4019</td>
+                  <td class="py-sm pr-md font-body text-body-md text-on-surface-elevated">Linen Table Runner</td>
+                  <td class="py-sm pr-md font-metric text-metric-sm text-on-surface-elevated text-right tabular-nums">240</td>
+                  <td class="py-sm font-metric text-metric-sm text-chart-forecast text-right tabular-nums">251 (+4.6%)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right 5 cols: Products with declining demand -->
+        <article class="lg:col-span-5 h-full bg-surface-elevated border border-outline/20 rounded-lg p-lg flex flex-col justify-between gap-md">
+          <div class="flex items-center justify-between">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-elevated">Declining demand</h3>
+            <span class="font-eyebrow text-eyebrow uppercase text-warning">Watchlist</span>
+          </div>
+          <div class="flex-1 flex flex-col justify-center gap-sm">
+            <div class="flex items-center justify-between py-sm border-b border-outline/15">
+              <div>
+                <span class="font-body text-body-md text-on-surface block">Brushed Cotton Scarf</span>
+                <span class="font-metric text-metric-sm text-secondary-muted">NC-5012</span>
+              </div>
+              <span class="font-metric text-metric-sm text-warning tabular-nums">-14.2%</span>
+            </div>
+            <div class="flex items-center justify-between py-sm border-b border-outline/15">
+              <div>
+                <span class="font-body text-body-md text-on-surface block">Cedar Shoe Trees</span>
+                <span class="font-metric text-metric-sm text-secondary-muted">NC-5094</span>
+              </div>
+              <span class="font-metric text-metric-sm text-warning tabular-nums">-9.6%</span>
+            </div>
+            <div class="flex items-center justify-between py-sm">
+              <div>
+                <span class="font-body text-body-md text-on-surface block">Brass Key Fob</span>
+                <span class="font-metric text-metric-sm text-secondary-muted">NC-6102</span>
+              </div>
+              <span class="font-metric text-metric-sm text-warning tabular-nums">-7.1%</span>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Bottom Full-Width Dataset Activity Strip -->
+      <article class="bg-surface-deep border border-outline/20 rounded-md px-lg py-md flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+        <div class="flex flex-wrap items-center gap-md">
+          <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-secondary-muted">Latest dataset activity</span>
+          <span class="font-metric text-metric-sm text-on-surface">north_coast_q3_sales.csv</span>
+          <span class="font-metric text-metric-sm text-chart-forecast tabular-nums">18,420 rows</span>
+        </div>
+        <div class="flex items-center gap-md">
+          <span class="font-body text-body-sm text-secondary-muted">Processed &amp; evaluated · Dec 6, 2026</span>
+          <a href="#datasets" class="font-label text-label-md text-chart-forecast hover:underline shrink-0">Manage datasets</a>
+        </div>
+      </article>
+
+    </main>
+  </div>
+
+
+
+</body></html>
